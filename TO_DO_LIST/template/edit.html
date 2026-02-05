@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Task</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-4 col-md-6">
+    <div class="card shadow p-4">
+        <h4>Edit Task</h4>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Title</label>
+            <input type="text" name="title" class="form-control mb-2" value="{{ task.title }}" required>
+
+            <label>Description</label>
+            <textarea name="description" class="form-control mb-2">{{ task.description }}</textarea>
+
+            <label>Deadline</label>
+            <input type="date" name="deadline" class="form-control mb-3" value="{{ task.deadline|date:'Y-m-d' }}" required>
+
+            <button class="btn btn-success">Update</button>
+            <a href="/" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
